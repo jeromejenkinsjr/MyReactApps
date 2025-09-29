@@ -1,15 +1,19 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Button from "react-bootstrap/Button";
 import Card from "react-bootstrap/Card";
 import ListGroup from "react-bootstrap/ListGroup";
 import TodoItem from "./TodoItem";
+import "../assets/app.css";
 
 const TodoList = () => {
-	let initialList = [
-		{ id: 1, text: "Clean the house", done: false },
-		{ id: 2, text: "Buy milk", done: false },
-		{ id: 3, text: "Create todo app using React", done: false },
-	];
+	let savedList = localStorage.getItem("todos");
+	let initialList = savedList
+		? JSON.parse(savedList)
+		: [
+				{ id: 1, text: "Clean the house", done: false },
+				{ id: 2, text: "Buy milk", done: false },
+				{ id: 3, text: "Create todo app using React", done: false },
+		];
 
 	const [list, setList] = useState(initialList);
 
@@ -18,6 +22,10 @@ const TodoList = () => {
 	const handleTextInput = (e) => {
 		setTextInput(e.target.value);
 	};
+
+	useEffect(() => {
+		localStorage.setItem("todos", JSON.stringify(list));
+	}, [list]);
 
 	const addTodoItem = () => {
 		let newTodo = {
